@@ -26,7 +26,7 @@ const PLAYSTATE = CHOICES.PLAYSTATE
 const PL_POLL = 30		// 30 x 0.5 secs
 
 function titleMunge(t) {
-	return t.length > 20 ? (t = t.slice(0, 10) + t.slice(-10)) : t
+	return t.length > 20 ? (t = t.slice(0, 10) + CHARS.elipsis + t.slice(-10)) : t
 }
 
 const CHARS = {
@@ -34,6 +34,7 @@ const CHARS = {
 	paused: '\u23F8',
 	stopped: '\u23F9',
 	empty: '\u00b7',
+	elipsis: '\u2026',
 }
 
 const NO_CLIP = {
