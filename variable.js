@@ -75,6 +75,10 @@ export function GetVariableDefinitions() {
 		{
 			name: 'Current playback speed %',
 			variableId: 'rate',
-		}
+		},
+		{
+			name: 'Playing Item URI hash',
+			variableId: 'r_uri_hash',
+		},
 	]
 }
