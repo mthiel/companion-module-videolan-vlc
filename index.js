@@ -39,6 +39,7 @@ const CHARS = {
 
 const NO_CLIP = {
 	title: '',
+	uriHash: '',
 	num: 0,
 	length: 0,
 	position: 0,
@@ -116,6 +117,7 @@ class VlcInstance extends InstanceBase {
 		this.PollWaiting = 0
 		this.lastStatus = 'unknown'
 		this.disabled = false
+		this.uriHash = ''
 	}
 
 	stopTimers() {
@@ -258,6 +260,7 @@ class VlcInstance extends InstanceBase {
 			v_num: this.vlcItems,
 			r_id: this.NowPlaying,
 			r_name: ps.title,
+			r_uri_hash: ps.uriHash,
 			r_num: ps.num,
 			r_stat: state == PLAYSTATE.PLAYING ? CHARS.running : state == PLAYSTATE.PAUSED ? CHARS.paused : CHARS.stopped,
 			r_hhmmss: hh + ':' + mm + ':' + ss,
@@ -323,9 +326,15 @@ class VlcInstance extends InstanceBase {
 		} else if (this.PlayIDs.length > 0) {
 			if (pbInfo.currentplid) {
 				this.NowPlaying = pbInfo.currentplid
-				const t = this.PlayList[this.NowPlaying] ? titleMunge(this.PlayList[this.NowPlaying].name) : ''
+				const pli = this.PlayList[this.NowPlaying]
+				const uri = pbInfo.information?.category?.meta?.url || pli.uri
 				this.PlayStatus = {
-					title: t,
+					title: pli?.name
+						? titleMunge(this.PlayList[this.NowPlaying].name)
+						: '',
+					uriHash: uri
+						? crypto.createHash('md5').update(uri).digest('hex')
+						: '',
 					num: 1 + this.PlayIDs.indexOf(pbInfo.currentplid.toString()),
 					length: pbInfo.length,
 					position: pbInfo.position,

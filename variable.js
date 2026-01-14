@@ -104,5 +104,9 @@ export function GetVariableDefinitions() {
 			name: 'Playback Audio Sync (delay) in ms',
 			variableId: 'adelay',
 		},
+		{
+			name: 'Playing Item URI hash',
+			variableId: 'r_uri_hash',
+		},
 	]
 }
