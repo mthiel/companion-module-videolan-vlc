@@ -15,7 +15,7 @@
 		"@companion-module/tools": "^2.8.0"
 	},
 	"dependencies": {
-		"@companion-module/base": "^1.8.0",
+		"@companion-module/base": "^1.13.4",
 		"got": "^12.5.3"
 	}
 }
